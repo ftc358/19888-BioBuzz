@@ -101,14 +101,19 @@ public class TeleOpMeet1 extends LinearOpMode {
 
                 // SHOOTERS: hold right trigger to spin both at target RPS.
                 boolean shooterOn = gamepad1.right_trigger > 0.2;
+                boolean shooter2On = gamepad1.left_trigger > 0.2;
 
                 if (shooterOn) {
                     nectarShooterMotor.setVelocity(
                             targetRPS * 360.0, AngleUnit.DEGREES);
-                    pollenShooterMotor.setVelocity(
-                            targetRPS * 360.0, AngleUnit.DEGREES);
                 } else {
                     nectarShooterMotor.setPower(0.0);
+                }
+
+                if (shooter2On) {
+                    pollenShooterMotor.setVelocity(
+                            targetRPS * -360.0, AngleUnit.DEGREES);
+                } else {
                     pollenShooterMotor.setPower(0.0);
                 }
 
@@ -123,7 +128,7 @@ public class TeleOpMeet1 extends LinearOpMode {
                 boolean nectarReady = shooterOn
                         && nectarRPS >= minRPS
                         && nectarRPS <= maxRPS;
-                boolean pollenReady = shooterOn
+                boolean pollenReady = shooter2On
                         && pollenRPS >= minRPS
                         && pollenRPS <= maxRPS;
                 boolean shooterReady = nectarReady && pollenReady;
